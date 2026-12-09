@@ -2,7 +2,7 @@
 set -euo pipefail
 
 DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-STOW_PACKAGES=(zsh ghostty starship git tmux mise nvim)
+STOW_PACKAGES=(zsh ghostty starship git tmux mise nvim zathura)
 
 echo "==> Stowing dotfiles into $HOME..."
 mkdir -p \
@@ -10,7 +10,8 @@ mkdir -p \
   "$HOME/.config/git" \
   "$HOME/.config/mise" \
   "$HOME/.config/nvim" \
-  "$HOME/.config/tmux"
+  "$HOME/.config/tmux" \
+  "$HOME/.config/zathura"
 
 stow --no-folding --restow -d "$DOTFILES_DIR" -t "$HOME" "${STOW_PACKAGES[@]}"
 

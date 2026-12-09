@@ -71,3 +71,14 @@ edk2-ovmf
 snapper
 snap-pac
 btrfs-assistant
+
+# Desktop & TUI apps
+bitwarden
+obsidian
+yazi
+jq
+poppler
+7zip
+zathura
+zathura-pdf-mupdf
+mpv

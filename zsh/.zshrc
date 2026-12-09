@@ -89,6 +89,16 @@ alias update='eos-update --yay'
 alias mirrors='eos-rankmirrors'
 alias snaps='sudo snapper -c root list'
 
+# Yazi wrapper: press 'q' to cd into the last visited directory ('Q' to quit without cd)
+y() {
+  local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+  yazi "$@" --cwd-file="$tmp"
+  if cwd="$(command cat -- "$tmp")" && [[ -n "$cwd" && "$cwd" != "$PWD" ]]; then
+    builtin cd -- "$cwd"
+  fi
+  rm -f -- "$tmp"
+}
+
 cleanup-orphans() {
   local orphans
   orphans=("${(@f)$(pacman -Qtdq 2>/dev/null)}")

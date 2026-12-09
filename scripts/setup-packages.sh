@@ -9,6 +9,11 @@ mapfile -t PACKAGES < <(grep -Ev '^\s*(#|$)' "$PACKAGES_FILE")
 echo "==> Installing ${#PACKAGES[@]} Arch/EndeavourOS packages via pacman..."
 sudo pacman -Syu --needed "${PACKAGES[@]}"
 
+if command -v yay >/dev/null 2>&1; then
+  echo "==> Installing AUR packages via yay (localsend-bin)..."
+  yay -S --needed localsend-bin
+fi
+
 echo "==> Enabling Docker service and configuring user groups (docker, kvm)..."
 sudo systemctl enable --now docker
 sudo usermod -aG docker,kvm "$USER"
