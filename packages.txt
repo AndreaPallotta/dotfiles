@@ -1,0 +1,73 @@
+# EndeavourOS / Arch Linux Development Environment Packages
+# Lines starting with # and blank lines are ignored by setup-packages.sh
+
+# Terminal, shell, multiplexer & font
+ghostty
+tmux
+zsh
+zsh-autosuggestions
+zsh-syntax-highlighting
+zsh-completions
+starship
+ttf-jetbrains-mono-nerd
+
+# Neovim & plugin dependencies
+neovim
+wl-clipboard
+tree-sitter-cli
+unzip
+
+# Modern CLI utilities
+ripgrep
+fd
+fzf
+zoxide
+bat
+eza
+btop
+
+# Git & workflow
+git
+github-cli
+lazygit
+git-delta
+
+# Version manager, containers & dotfiles
+mise
+docker
+docker-compose
+lazydocker
+direnv
+stow
+
+# C++, Rust & Linux kernel / toolchain development
+base-devel
+linux-headers
+rustup
+clang
+llvm
+lld
+cmake
+ninja
+meson
+gdb
+lldb
+ccache
+bear
+strace
+valgrind
+pahole
+bc
+cpio
+
+# QEMU/KVM kernel testing lab & profiling
+qemu-base
+virtme-ng
+virtiofsd
+perf
+edk2-ovmf
+
+# Btrfs snapshots (EndeavourOS systemd-boot + Snapper)
+snapper
+snap-pac
+btrfs-assistant
