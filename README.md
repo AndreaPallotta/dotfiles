@@ -21,6 +21,7 @@ Or run individual stages independently:
 - `~/dotfiles/scripts/setup-rust.sh` — install Rust `stable`, `rust-analyzer`, `clippy`, `rustfmt`, `rust-src`
 - `~/dotfiles/scripts/setup-tools.sh` — stow dotfiles, install `mise` tools, TPM plugins, and LazyVim plugins/parsers
 - `~/dotfiles/scripts/setup-agy.sh` — install `uv` + `graphifyy`, Context7 MCP, `superpowers` plugin, and Graphify Antigravity skill
+- `~/dotfiles/scripts/setup-kde.sh` — set Ghostty as KDE default terminal and bind `Meta+Return`
 - `~/dotfiles/scripts/setup-snapshots.sh` — configure Snapper + `snap-pac` automatic Btrfs snapshots
 
 ## Managing Dotfiles with Stow

@@ -84,6 +84,21 @@ agyt() {
   fi
 }
 
+# EndeavourOS / Arch maintenance shortcuts
+alias update='eos-update --yay'
+alias mirrors='eos-rankmirrors'
+alias snaps='sudo snapper -c root list'
+
+cleanup-orphans() {
+  local orphans
+  orphans=("${(@f)$(pacman -Qtdq 2>/dev/null)}")
+  if (( ${#orphans[@]} == 0 )) || [[ -z "${orphans[1]}" ]]; then
+    echo "No orphan packages to remove."
+  else
+    sudo pacman -Rns "${orphans[@]}"
+  fi
+}
+
 # fzf defaults
 export FZF_DEFAULT_COMMAND='fd --type f --strip-cwd-prefix --hidden --follow --exclude .git'
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
