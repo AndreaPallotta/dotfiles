@@ -68,6 +68,22 @@ alias lg='lazygit'
 alias ld='lazydocker'
 alias ta='tmux attach || tmux new -s main'
 
+# Antigravity CLI shortcuts
+alias a='agy'
+alias ac='agy -c'
+alias ap='agy --mode plan'
+alias aa='agy --mode accept-edits'
+alias ask='agy -p'
+
+# Open Antigravity in a side-by-side tmux pane (or directly if outside tmux)
+agyt() {
+  if [[ -n "${TMUX:-}" ]]; then
+    tmux split-window -h -c "$PWD" agy "$@"
+  else
+    agy "$@"
+  fi
+}
+
 # fzf defaults
 export FZF_DEFAULT_COMMAND='fd --type f --strip-cwd-prefix --hidden --follow --exclude .git'
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
