@@ -11,6 +11,7 @@ echo
 "$DOTFILES_DIR/scripts/setup-packages.sh"
 "$DOTFILES_DIR/scripts/setup-rust.sh"
 "$DOTFILES_DIR/scripts/setup-tools.sh"
+"$DOTFILES_DIR/scripts/setup-agy.sh"
 
 read -r -p "Configure automatic Btrfs Snapper snapshots for / now? [Y/n] " REPLY
 if [[ -z "${REPLY:-}" || "$REPLY" =~ ^[Yy]$ ]]; then

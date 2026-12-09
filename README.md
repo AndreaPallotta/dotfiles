@@ -20,6 +20,7 @@ Or run individual stages independently:
 - `~/dotfiles/scripts/setup-packages.sh` — install packages from `packages.txt`, enable Docker, set groups & Zsh
 - `~/dotfiles/scripts/setup-rust.sh` — install Rust `stable`, `rust-analyzer`, `clippy`, `rustfmt`, `rust-src`
 - `~/dotfiles/scripts/setup-tools.sh` — stow dotfiles, install `mise` tools, TPM plugins, and LazyVim plugins/parsers
+- `~/dotfiles/scripts/setup-agy.sh` — install `uv` + `graphifyy`, Context7 MCP, `superpowers` plugin, and Graphify Antigravity skill
 - `~/dotfiles/scripts/setup-snapshots.sh` — configure Snapper + `snap-pac` automatic Btrfs snapshots
 
 ## Managing Dotfiles with Stow

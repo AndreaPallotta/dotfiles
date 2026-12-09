@@ -130,3 +130,5 @@ vi src/main.rs               # rust-analyzer, clippy, and Cargo.toml crates.nvim
 | `aa` | Launch with auto-accept edits |
 | `ask "..."` | One-shot prompt (supports piping: `git diff \| ask "review"`) |
 | `agyt` | Open `agy` in a side-by-side `tmux` pane |
+| `/graphify .` | Inside `agy`: build local AST knowledge graph (`graphify-out/graph.html`) |
+| `graphify explain "<sym>"` | Query symbol connections directly from terminal |
