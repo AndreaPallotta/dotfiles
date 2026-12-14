@@ -73,6 +73,7 @@ snap-pac
 btrfs-assistant
 
 # Desktop & TUI apps
+zed
 bitwarden
 obsidian
 yazi
