@@ -64,7 +64,6 @@ alias cat='bat --paging=never'
 alias v='nvim'
 alias vi='nvim'
 alias vim='nvim'
-alias zed='zeditor'
 alias lg='lazygit'
 alias ld='lazydocker'
 alias ta='tmux attach || tmux new -s main'
@@ -89,6 +88,27 @@ agyt() {
 alias update='eos-update --yay'
 alias mirrors='eos-rankmirrors'
 alias snaps='sudo snapper -c root list'
+
+# Smart Zed launcher: `zed <project>` resolves ~/Projects/<project>, while still supporting local paths/flags
+unalias zed 2>/dev/null
+function zed {
+  if (( $# >= 1 )) && [[ "$1" != -* && "$1" != /* && "$1" != .* && ! -e "$1" && -d "$HOME/Projects/$1" ]]; then
+    command zeditor "$HOME/Projects/$1" "${@:2}"
+  else
+    command zeditor "$@"
+  fi
+}
+
+_zed() {
+  local -a projects
+  if [[ -d "$HOME/Projects" ]]; then
+    projects=("$HOME/Projects"/*(N/:t))
+  fi
+  _alternative \
+    'projects:project in ~/Projects:compadd -a projects' \
+    'files:local path:_files'
+}
+compdef _zed zed
 
 # Yazi wrapper: press 'q' to cd into the last visited directory ('Q' to quit without cd)
 y() {
