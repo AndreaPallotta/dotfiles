@@ -25,6 +25,7 @@ zoxide
 bat
 eza
 btop
+glow
 
 # Git & workflow
 git
