@@ -19,6 +19,11 @@ fi
 echo "==> Configuring Context7 MCP server..."
 agy mcp add context7 https://mcp.context7.com/mcp
 
+if command -v nightwatch >/dev/null 2>&1; then
+  echo "==> Configuring Nightwatch MCP server..."
+  agy mcp add nightwatch "$(command -v nightwatch)" mcp
+fi
+
 echo "==> Installing obra/superpowers plugin..."
 TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT
